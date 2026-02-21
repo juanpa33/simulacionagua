@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYSAM Mendoza — Simulador Balanced Scorecard</title>
+    <meta name="description"
+        content="Simulación interactiva del Balanced Scorecard de AYSAM Mendoza: desde los sistemas fuente hasta el Data Warehouse y los KPIs estratégicos.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background particle canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon">💧</span>
+            <span class="logo-text">AYSAM <span class="logo-accent">Mendoza</span></span>
+        </div>
+        <nav class="step-nav" id="step-nav">
+            <button class="step-btn active" data-step="1" onclick="navigateToStep(1)">
+                <span class="step-num">1</span>
+                <span class="step-label">Sistemas Fuente</span>
+            </button>
+            <div class="step-connector"><span></span></div>
+            <button class="step-btn" data-step="2" onclick="navigateToStep(2)">
+                <span class="step-num">2</span>
+                <span class="step-label">Data Warehouse</span>
+            </button>
+            <div class="step-connector"><span></span></div>
+            <button class="step-btn" data-step="3" onclick="navigateToStep(3)">
+                <span class="step-num">3</span>
+                <span class="step-label">Balanced Scorecard</span>
+            </button>
+            <div class="step-connector"><span></span></div>
+            <button class="step-btn" data-step="4" onclick="navigateToStep(4)">
+                <span class="step-num">4</span>
+                <span class="step-label">Command Center</span>
+            </button>
+            <div class="step-connector"><span></span></div>
+            <button class="step-btn" data-step="5" onclick="navigateToStep(5)">
+                <span class="step-num">5</span>
+                <span class="step-label">AI Insight</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ═══════════════════ MAIN ═══════════════════ -->
+    <main>
+        <!-- ——— STEP 1: Source Systems ——— -->
+        <section id="step-1" class="step active">
+            <div class="step-header">
+                <span class="step-badge">Paso 1 de 3</span>
+                <h1>¿De dónde vienen los datos?</h1>
+                <p class="step-description">
+                    AYSAM opera con <strong>más de 15 sistemas</strong> que generan datos críticos cada segundo.
+                    Hoy, esta información está <em>fragmentada</em> en silos: cada sistema habla su propio idioma
+                    y no se comunican entre sí.
+                </p>
+            </div>
+
+            <div id="systems-grid" class="systems-grid">
+                <!-- Rendered by app.js -->
+            </div>
+
+            <div class="step-footer">
+                <div class="insight-box">
+                    <span class="insight-icon">⚠️</span>
+                    <div>
+                        <strong>El Problema:</strong> Sin una plataforma centralizada, la información queda atrapada
+                        en silos. Los reportes son manuales, la doble carga es constante, y la visión estratégica
+                        se pierde en hojas de cálculo.
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="navigateToStep(2)">
+                    ¿Qué haremos? <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ——— STEP 2: Data Warehouse ——— -->
+        <section id="step-2" class="step">
+            <div class="step-header">
+                <span class="step-badge">Paso 2 de 3</span>
+                <h1>Data Warehouse: La Fuente Única de Verdad</h1>
+                <p class="step-description">
+                    Construiremos un <strong>Data Warehouse centralizado</strong> que unificará todos los datos
+                    mediante procesos ETL automatizados, transformándolos en información limpia y accionable.
+                </p>
+            </div>
+
+            <div id="dw-flow" class="dw-flow-container">
+                <!-- Rendered by app.js -->
+            </div>
+
+            <div class="dw-benefits" id="dw-benefits">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔗</span>
+                    <h3>Eliminación de Silos</h3>
+                    <p>Todos los sistemas conectados y hablando el mismo idioma.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">✅</span>
+                    <h3>Fuente Única de Verdad</h3>
+                    <p>Un solo repositorio confiable para toda la organización.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🤖</span>
+                    <h3>Análisis Predictivo</h3>
+                    <p>IA y algoritmos sobre datos unificados para anticipar problemas.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>Tiempo Real</h3>
+                    <p>Dashboards dinámicos con datos actualizados automáticamente.</p>
+                </div>
+            </div>
+
+            <div class="step-footer">
+                <button class="btn-secondary" onclick="navigateToStep(1)">
+                    <span class="btn-arrow">←</span> Volver
+                </button>
+                <button class="btn-simulate" id="btn-simulate" onclick="simulateFlow()">
+                    ▶ Simular Flujo de Datos
+                </button>
+                <button class="btn-primary" onclick="navigateToStep(3)">
+                    Ver Balanced Scorecard <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ——— STEP 3: Balanced Scorecard ——— -->
+        <section id="step-3" class="step">
+            <div class="step-header">
+                <span class="step-badge">Paso 3 de 3</span>
+                <h1>Balanced Scorecard Estratégico</h1>
+                <p class="step-description">
+                    Con los datos centralizados en el Data Warehouse, construimos un <strong>tablero de control
+                        real</strong>
+                    — el <em>Command Center</em> — con indicadores clave (KPIs) para las
+                    <strong>4 perspectivas estratégicas</strong> de AYSAM.
+                </p>
+            </div>
+
+            <div class="bsc-container">
+                <div id="bsc-tabs" class="bsc-tabs">
+                    <!-- Rendered by app.js -->
+                </div>
+                <div id="bsc-strategic-obj" class="bsc-strategic-obj">
+                    <!-- Rendered by app.js -->
+                </div>
+                <div id="bsc-cards" class="bsc-cards">
+                    <!-- Rendered by app.js -->
+                </div>
+            </div>
+
+            <div class="step-footer">
+                <button class="btn-secondary" onclick="navigateToStep(2)">
+                    <span class="btn-arrow">←</span> Volver al Data Warehouse
+                </button>
+                <button class="btn-primary" onclick="navigateToStep(4)">
+                    Ver Command Center Gerencial <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ——— STEP 4: Command Center Gerencial ——— -->
+        <section id="step-4" class="step">
+            <div class="step-header">
+                <span class="step-badge">Paso 4 de 4</span>
+                <h1>Command Center: Control Definitivo</h1>
+                <p class="step-description">
+                    Este nivel es la <strong>Consolidación Estratégica</strong>. Diseñado para la alta gerencia, integra
+                    datos de múltiples perspectivas para una toma de decisiones inmediata y fundamentada en la realidad
+                    operativa.
+                </p>
+            </div>
+
+            <div class="dashboard-container" id="management-dashboard">
+                <!-- Rendered by app.js -->
+            </div>
+
+            <div class="step-footer">
+                <button class="btn-secondary" onclick="navigateToStep(3)">
+                    <span class="btn-arrow">←</span> Volver al Balanced Scorecard
+                </button>
+                <button class="btn-primary" id="btn-to-step5" onclick="navigateToStep(5)">
+                    Consultar a la IA <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ——— STEP 5: AI Insight ——— -->
+        <section id="step-5" class="step">
+            <div class="step-header">
+                <span class="step-badge">Paso 5 de 5</span>
+                <h1>AI Insight: Analítica Predictiva</h1>
+                <p class="step-description">
+                    Utilizamos modelos de <strong>Inteligencia Artificial</strong> sobre el Data Warehouse para realizar
+                    consultas en lenguaje natural y obtener predicciones críticas sobre el comportamiento de la red.
+                </p>
+            </div>
+
+            <div class="chatbot-container">
+                <div class="chat-window" id="chat-window">
+                    <div class="chat-message ai">
+                        <div class="chat-bubble">
+                            Hola, soy el asistente inteligente de AYSAM. Puedo ayudarte a analizar los datos del Data
+                            Warehouse en tiempo real. ¿En qué puedo ayudarte hoy?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-suggestions" id="chat-suggestions">
+                    <!-- Suggested questions will be rendered here -->
+                </div>
+            </div>
+
+            <div class="step-footer">
+                <button class="btn-secondary" onclick="navigateToStep(4)">
+                    <span class="btn-arrow">←</span> Volver al Command Center
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>AYSAM Mendoza — Simulador de Gestión Estratégica Basada en Datos · 2025</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
